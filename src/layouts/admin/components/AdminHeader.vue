@@ -50,7 +50,7 @@
                     <span class="el-dropdown-link flex items-center justify-center text-gray-700 text-xs">
                         <!-- 头像 Avatar -->
                         <el-avatar class="mr-2" :size="25"
-                            src="https://img.quanxiaoha.com/quanxiaoha/f97361c0429d4bb1bc276ab835843065.jpg" />
+                            :src="blogSettingsStore.blogSettings.avatar" />
                         {{ userStore.userInfo.username }}
                         <el-icon class="el-icon--right">
                             <arrow-down />
@@ -88,6 +88,7 @@
 import { ref, reactive, watch } from 'vue'
 import { useMenuStore } from '@/stores/menu'
 import { useUserStore } from '@/stores/user'
+import { useBlogSettingsStore } from '@/stores/blogsettings'
 import { useFullscreen } from '@vueuse/core'
 import { updateAdminPassword } from '@/api/admin/user'
 import { showMessage, showModel } from '@/composables/util'
@@ -103,6 +104,8 @@ const { isFullscreen, toggle } = useFullscreen()
 const menuStore = useMenuStore()
 // 引入了用户 Store
 const userStore = useUserStore()
+// 引入了博客设置 Store（头像来源）
+const blogSettingsStore = useBlogSettingsStore()
 
 // icon 点击事件
 const handleMenuWidth = () => {
